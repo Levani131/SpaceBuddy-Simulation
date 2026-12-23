@@ -1,0 +1,736 @@
+{
+  "schemaVersion": 1,
+  "description": "Curated educational data for the eight planets. No derived values or live data.",
+  "planets": [
+    {
+      "id": "earth",
+      "name": "Earth",
+      "facts": {
+        "mass": {
+          "value": 5.9722,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 5513,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 149.598,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        },
+        "siderealOrbitPeriod": {
+          "value": 365.256,
+          "unit": "days",
+          "definition": "Time for Earth to orbit once relative to the fixed background stars.",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; used as the Hohmann estimate's Earth reference period."
+        }
+      },
+      "atmosphere": {
+        "basis": "Volume composition of dry air; trace species retain the source's ppm units.",
+        "components": [
+          {
+            "species": "Nitrogen (N2)",
+            "value": 78.08,
+            "unit": "%",
+            "qualifier": "Dry-air basis.",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Oxygen (O2)",
+            "value": 20.95,
+            "unit": "%",
+            "qualifier": "Dry-air basis.",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Argon (Ar)",
+            "value": 9340,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Carbon dioxide (CO2)",
+            "value": 420,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Neon (Ne)",
+            "value": 18.18,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Helium (He)",
+            "value": 5.24,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Methane (CH4)",
+            "value": 1.94,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Krypton (Kr)",
+            "value": 1.14,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Hydrogen (H2)",
+            "value": 0.55,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Water vapor (H2O)",
+            "value": 1,
+            "unit": "%",
+            "qualifier": "Typically about 1%; highly variable and not part of the dry-air values above.",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported approximation; highly variable."
+          }
+        ],
+        "notes": [
+          "The source notes that dry-air values may not total exactly 100% because of rounding and uncertainty.",
+          "Water vapor varies substantially."
+        ]
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Earth's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    },
+    {
+      "id": "jupiter",
+      "name": "Jupiter",
+      "facts": {
+        "mass": {
+          "value": 1898.13,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 1326,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 778.479,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        }
+      },
+      "atmosphere": {
+        "basis": "Composition by volume; trace species retain the source's ppm units.",
+        "components": [
+          {
+            "species": "Molecular hydrogen (H2)",
+            "value": 89.8,
+            "unit": "%",
+            "reportedUncertainty": "2.0%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Helium (He)",
+            "value": 10.2,
+            "unit": "%",
+            "reportedUncertainty": "2.0%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Methane (CH4)",
+            "value": 3000,
+            "unit": "ppm",
+            "reportedUncertainty": "1000 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Ammonia (NH3)",
+            "value": 260,
+            "unit": "ppm",
+            "reportedUncertainty": "40 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Hydrogen deuteride (HD)",
+            "value": 28,
+            "unit": "ppm",
+            "reportedUncertainty": "10 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Ethane (C2H6)",
+            "value": 5.8,
+            "unit": "ppm",
+            "reportedUncertainty": "1.5 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Water (H2O)",
+            "value": 4,
+            "unit": "ppm",
+            "qualifier": "Varies with pressure.",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value with a pressure-dependence note."
+          }
+        ],
+        "notes": [
+          "The source reports parenthetical uncertainties for the listed composition measurements.",
+          "The source notes that water varies with pressure; do not treat it as a universal atmospheric value."
+        ]
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Jupiter's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    },
+    {
+      "id": "mercury",
+      "name": "Mercury",
+      "facts": {
+        "mass": {
+          "value": 0.33010,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 5429,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 57.909,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        }
+      },
+      "atmosphere": {
+        "basis": "No comparable volume/mole percentages supplied in this source.",
+        "components": [],
+        "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+        "reliabilityLabel": "NASA/NSSDC reports column abundances (10^6 per cm^2), not volume percentages; values are not converted.",
+        "notes": [
+          "Mercury's atmosphere is described as a surface-bounded exosphere.",
+          "The cited source reports column abundances; these are not interchangeable with volume or mole fractions."
+        ]
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Mercury's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    },
+    {
+      "id": "venus",
+      "name": "Venus",
+      "facts": {
+        "mass": {
+          "value": 4.8673,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 5243,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 108.210,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        }
+      },
+      "atmosphere": {
+        "basis": "Major gases by volume near the surface; trace species in ppm.",
+        "components": [
+          {
+            "species": "Carbon dioxide (CO2)",
+            "value": 96.5,
+            "unit": "%",
+            "qualifier": "Near-surface composition.",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Nitrogen (N2)",
+            "value": 3.5,
+            "unit": "%",
+            "qualifier": "Near-surface composition.",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Sulfur dioxide (SO2)",
+            "value": 150,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Argon (Ar)",
+            "value": 70,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Water (H2O)",
+            "value": 20,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Carbon monoxide (CO)",
+            "value": 17,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Helium (He)",
+            "value": 12,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Neon (Ne)",
+            "value": 7,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          }
+        ],
+        "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+        "reliabilityLabel": "NASA/NSSDC source-reported atmosphere summary."
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Venus's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    },
+    {
+      "id": "mars",
+      "name": "Mars",
+      "facts": {
+        "mass": {
+          "value": 0.64169,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 3934,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 227.956,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        }
+      },
+      "atmosphere": {
+        "basis": "Major components by volume; trace species in ppm.",
+        "components": [
+          {
+            "species": "Carbon dioxide (CO2)",
+            "value": 95.1,
+            "unit": "%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Nitrogen (N2)",
+            "value": 2.59,
+            "unit": "%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Argon (Ar)",
+            "value": 1.94,
+            "unit": "%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Oxygen (O2)",
+            "value": 0.16,
+            "unit": "%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Carbon monoxide (CO)",
+            "value": 0.06,
+            "unit": "%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Water (H2O)",
+            "value": 210,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Nitrogen oxide (NO)",
+            "value": 100,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Neon (Ne)",
+            "value": 2.5,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "HDO",
+            "value": 0.85,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Krypton (Kr)",
+            "value": 0.3,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Xenon (Xe)",
+            "value": 0.08,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          }
+        ],
+        "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+        "reliabilityLabel": "NASA/NSSDC source-reported atmosphere summary."
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Mars's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    },
+    {
+      "id": "saturn",
+      "name": "Saturn",
+      "facts": {
+        "mass": {
+          "value": 568.32,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 687,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 1432.041,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        }
+      },
+      "atmosphere": {
+        "basis": "Composition by volume; trace species in ppm.",
+        "components": [
+          {
+            "species": "Molecular hydrogen (H2)",
+            "value": 96.3,
+            "unit": "%",
+            "reportedUncertainty": "2.4%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Helium (He)",
+            "value": 3.25,
+            "unit": "%",
+            "reportedUncertainty": "2.4%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Methane (CH4)",
+            "value": 4500,
+            "unit": "ppm",
+            "reportedUncertainty": "2000 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Ammonia (NH3)",
+            "value": 125,
+            "unit": "ppm",
+            "reportedUncertainty": "75 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Hydrogen deuteride (HD)",
+            "value": 110,
+            "unit": "ppm",
+            "reportedUncertainty": "58 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Ethane (C2H6)",
+            "value": 7,
+            "unit": "ppm",
+            "reportedUncertainty": "1.5 ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          }
+        ],
+        "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+        "reliabilityLabel": "NASA/NSSDC source-reported atmosphere summary."
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Saturn's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    },
+    {
+      "id": "uranus",
+      "name": "Uranus",
+      "facts": {
+        "mass": {
+          "value": 86.811,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 1270,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 2867.043,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        }
+      },
+      "atmosphere": {
+        "basis": "Composition by volume; trace species in ppm.",
+        "components": [
+          {
+            "species": "Molecular hydrogen (H2)",
+            "value": 82.5,
+            "unit": "%",
+            "reportedUncertainty": "3.3%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Helium (He)",
+            "value": 15.2,
+            "unit": "%",
+            "reportedUncertainty": "3.3%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Methane (CH4)",
+            "value": 2.3,
+            "unit": "%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Hydrogen deuteride (HD)",
+            "value": 148,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          }
+        ],
+        "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+        "reliabilityLabel": "NASA/NSSDC source-reported atmosphere summary."
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Uranus's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    },
+    {
+      "id": "neptune",
+      "name": "Neptune",
+      "facts": {
+        "mass": {
+          "value": 102.409,
+          "unit": "10^24 kg",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "meanDensity": {
+          "value": 1638,
+          "unit": "kg/m^3",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; not independently reviewed for this project."
+        },
+        "averageDistanceFromSun": {
+          "value": 4514.953,
+          "unit": "million km",
+          "definition": "Semimajor axis (average orbital distance in the fact sheet).",
+          "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+          "reliabilityLabel": "NASA/NSSDC source-reported value; semimajor axis, not a live distance."
+        }
+      },
+      "atmosphere": {
+        "basis": "Composition by volume; trace species in ppm.",
+        "components": [
+          {
+            "species": "Molecular hydrogen (H2)",
+            "value": 80.0,
+            "unit": "%",
+            "reportedUncertainty": "3.2%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Helium (He)",
+            "value": 19.0,
+            "unit": "%",
+            "reportedUncertainty": "3.2%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Methane (CH4)",
+            "value": 1.5,
+            "unit": "%",
+            "reportedUncertainty": "0.5%",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value and parenthetical uncertainty."
+          },
+          {
+            "species": "Hydrogen deuteride (HD)",
+            "value": 192,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          },
+          {
+            "species": "Ethane (C2H6)",
+            "value": 1.5,
+            "unit": "ppm",
+            "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+            "reliabilityLabel": "NASA/NSSDC source-reported value."
+          }
+        ],
+        "sourceUrl": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+        "reliabilityLabel": "NASA/NSSDC source-reported atmosphere summary."
+      },
+      "internalLayers": {
+        "status": "illustrative-only",
+        "approximationLabel": "Educational placeholder only; not a sourced description of Neptune's materials, boundaries, or scale.",
+        "sourceUrl": null,
+        "regions": [
+          "Outer band (illustrative)",
+          "Inner band (illustrative)",
+          "Center marker (not a core model)"
+        ]
+      }
+    }
+  ]
+}

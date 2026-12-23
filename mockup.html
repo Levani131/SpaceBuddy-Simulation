@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Planet field notes — interactive mockup</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5ff;
+      --muted: #a7b0c9;
+      --dim: #75809d;
+      --page: #090d1a;
+      --panel: #11182a;
+      --panel-raised: #172138;
+      --line: #2a3550;
+      --mint: #85f0d1;
+      --blue: #a5baff;
+      --gold: #ffd18b;
+      --focus: #fff0a8;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 0%, rgb(64 83 145 / 17%), transparent 35rem),
+        var(--page);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    button, a { font: inherit; }
+    a { color: var(--mint); text-underline-offset: .2em; }
+    a:hover { color: #c3ffed; }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 3;
+      top: .75rem;
+      left: .75rem;
+      padding: .6rem .9rem;
+      transform: translateY(-180%);
+      border-radius: .5rem;
+      background: var(--focus);
+      color: #151927;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .page-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+      border-bottom: 1px solid rgb(167 176 201 / 15%);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: .7rem;
+      color: var(--ink);
+      font-size: .96rem;
+      font-weight: 720;
+      letter-spacing: .01em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid #536287;
+      border-radius: 50%;
+      color: var(--mint);
+      font-size: .9rem;
+    }
+
+    .header-note { color: var(--muted); font-size: .84rem; }
+
+    main { padding: 48px 0 64px; }
+
+    .eyebrow {
+      margin: 0 0 .6rem;
+      color: var(--mint);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 700px; margin-bottom: .65rem; font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.045em; line-height: 1.06; }
+    .intro { max-width: 650px; margin-bottom: 2rem; color: var(--muted); font-size: 1.03rem; }
+
+    .mock-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: .7rem;
+      margin: 0 0 1.5rem;
+      padding: .85rem 1rem;
+      border: 1px solid #655234;
+      border-radius: .75rem;
+      background: #211b13;
+      color: #f8dcae;
+      font-size: .88rem;
+    }
+
+    .mock-banner strong { color: #ffe8c5; }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .panel {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 1.15rem;
+      background: linear-gradient(160deg, rgb(23 33 56 / 82%), rgb(15 22 38 / 96%) 70%);
+      box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+    }
+
+    .panel-inner { padding: clamp(1.15rem, 3vw, 1.65rem); }
+
+    .control-label {
+      display: block;
+      margin: 0 0 .6rem;
+      color: var(--muted);
+      font-size: .79rem;
+      font-weight: 670;
+      letter-spacing: .04em;
+    }
+
+    .planet-picker { display: flex; flex-wrap: wrap; gap: .55rem; }
+
+    .planet-button, .view-tab {
+      min-height: 44px;
+      padding: .65rem 1rem;
+      border: 1px solid #394765;
+      border-radius: .65rem;
+      background: #121a2b;
+      color: var(--muted);
+      cursor: pointer;
+      transition: border-color .16s ease, background .16s ease, color .16s ease;
+    }
+
+    .planet-button:hover, .view-tab:hover { border-color: #8392b5; color: var(--ink); }
+    .planet-button[aria-pressed="true"] { border-color: var(--mint); background: #18332f; color: #d7fff4; }
+
+    .planet-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 1.45rem 0 1.1rem;
+    }
+
+    .planet-orb {
+      position: relative;
+      flex: 0 0 70px;
+      width: 70px;
+      height: 70px;
+      overflow: hidden;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 50%;
+      background: linear-gradient(140deg, #90d9d4, #467ba4 56%, #26345d);
+      box-shadow: inset -12px -8px 18px rgb(0 0 0 / 30%), 0 0 30px rgb(85 175 191 / 20%);
+    }
+
+    .planet-orb::after {
+      position: absolute;
+      top: 16px;
+      left: -7px;
+      width: 87px;
+      height: 11px;
+      transform: rotate(-24deg);
+      border-radius: 50%;
+      background: rgb(224 242 215 / 48%);
+      content: "";
+    }
+
+    [data-planet="jupiter"] .planet-orb {
+      background: repeating-linear-gradient(0deg, #b45c3d 0 8px, #f1c48b 9px 16px, #815040 17px 22px, #e1a16c 23px 31px);
+      box-shadow: inset -12px -8px 18px rgb(0 0 0 / 34%), 0 0 30px rgb(223 149 96 / 18%);
+    }
+
+    .planet-orb::before {
+      position: absolute;
+      z-index: 1;
+      top: 0;
+      right: -9px;
+      width: 38px;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(90deg, transparent, rgb(8 12 23 / 65%));
+      content: "";
+    }
+
+    .planet-heading h2 { margin: 0; font-size: 1.8rem; letter-spacing: -.025em; }
+    .planet-heading p { margin: .15rem 0 0; color: var(--muted); font-size: .84rem; }
+
+    .fact-list { margin: 0; border-top: 1px solid var(--line); }
+    .fact-row {
+      display: grid;
+      grid-template-columns: minmax(105px, .75fr) minmax(0, 1fr);
+      gap: .7rem 1rem;
+      padding: .9rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact-row dt { color: var(--muted); font-size: .85rem; }
+    .fact-row dd { min-width: 0; margin: 0; font-size: .9rem; font-weight: 650; }
+    .fact-value { display: block; }
+    .fact-source { display: block; margin-top: .2rem; color: var(--dim); font-size: .73rem; font-weight: 450; }
+
+    .source-note {
+      margin: 1rem 0 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .source-note a { display: inline-block; margin-top: .35rem; }
+
+    .composition-section { margin-top: 1.4rem; }
+    .composition-section h3 { margin: 0 0 .25rem; font-size: 1rem; }
+    .composition-intro, .composition-context, .composition-status { color: var(--muted); font-size: .78rem; }
+    .composition-intro { margin: 0 0 .8rem; }
+    .composition-list { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+    .composition-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .8rem;
+      padding: .55rem .65rem;
+      border: 1px solid #293650;
+      border-radius: .55rem;
+      background: rgb(8 12 23 / 32%);
+      font-size: .8rem;
+    }
+    .composition-row span:first-child { color: var(--muted); }
+    .composition-row span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .composition-status { margin: .75rem 0 0; color: #f8dcae; }
+    .composition-context { margin: .75rem 0 0; }
+    .composition-source { display: inline-block; margin-top: .4rem; font-size: .75rem; }
+
+    .view-tabs {
+      display: flex;
+      gap: .45rem;
+      padding: .55rem;
+      border-bottom: 1px solid var(--line);
+      background: rgb(8 12 23 / 25%);
+    }
+
+    .view-tab { min-height: 40px; padding: .5rem .85rem; border-color: transparent; background: transparent; font-size: .84rem; }
+    .view-tab[aria-selected="true"] { border-color: #45516d; background: #202b44; color: var(--ink); }
+
+    .visual-header { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; margin-bottom: 1rem; }
+    .visual-header h2 { margin: 0; font-size: 1.2rem; }
+    .visual-header p { margin: .25rem 0 0; color: var(--muted); font-size: .8rem; }
+
+    .schematic-tag {
+      flex: 0 0 auto;
+      padding: .3rem .55rem;
+      border: 1px solid #655234;
+      border-radius: 999px;
+      color: #f8dcae;
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .cross-stage {
+      display: grid;
+      min-height: 320px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid #26334e;
+      border-radius: .9rem;
+      background:
+        radial-gradient(ellipse at 50% 53%, rgb(62 82 125 / 20%), transparent 54%),
+        #0c1221;
+    }
+
+    .cross-wrap { position: relative; display: grid; width: min(100%, 340px); aspect-ratio: 1 / .86; place-items: center; }
+
+    .cross-planet {
+      position: relative;
+      display: grid;
+      width: min(66vw, 216px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px dashed rgb(207 218 245 / 45%);
+      border-radius: 50%;
+      background: #83bfc7;
+      box-shadow: 0 0 0 7px rgb(131 191 199 / 10%), 0 0 50px rgb(92 153 197 / 20%);
+    }
+
+    .cross-planet::before {
+      position: absolute;
+      inset: 14%;
+      border: 1px dashed rgb(18 32 51 / 65%);
+      border-radius: 50%;
+      background: #456b89;
+      content: "";
+    }
+
+    .cross-planet::after {
+      position: absolute;
+      inset: 34%;
+      border: 1px dashed rgb(245 217 162 / 75%);
+      border-radius: 50%;
+      background: #e6b877;
+      content: "";
+    }
+
+    [data-planet="jupiter"] .cross-planet { background: #d59b72; box-shadow: 0 0 0 7px rgb(213 155 114 / 10%), 0 0 50px rgb(199 125 82 / 20%); }
+    [data-planet="jupiter"] .cross-planet::before { background: #98654f; }
+    [data-planet="jupiter"] .cross-planet::after { background: #e6c08c; }
+
+    .cross-label {
+      position: absolute;
+      z-index: 1;
+      padding: .3rem .5rem;
+      border: 1px solid #394765;
+      border-radius: .5rem;
+      background: #111a2b;
+      color: var(--ink);
+      font-size: .7rem;
+      box-shadow: 0 3px 14px rgb(0 0 0 / 24%);
+    }
+
+    .label-outer { top: 12%; left: 0; }
+    .label-inner { top: 39%; right: 0; }
+    .label-center { bottom: 9%; left: 11%; }
+
+    .visual-caption { margin: .75rem 0 0; color: var(--muted); font-size: .77rem; }
+
+    .overview-content {
+      display: grid;
+      gap: 1rem;
+      align-content: start;
+    }
+
+    .orbit-card {
+      padding: 1rem;
+      border: 1px solid #2e3b57;
+      border-radius: .9rem;
+      background: #0c1221;
+    }
+
+    .orbit-card h3 { margin-bottom: .45rem; font-size: .98rem; }
+    .orbit-card p { margin-bottom: 0; color: var(--muted); font-size: .82rem; }
+    .orbit-art { display: grid; min-height: 190px; place-items: center; }
+    .orbit-art svg { display: block; width: min(100%, 320px); height: auto; }
+
+    .tab-panel[hidden] { display: none; }
+
+    .questions-card {
+      margin-top: 1.2rem;
+      padding: 1rem 1.2rem;
+      border: 1px solid var(--line);
+      border-radius: .9rem;
+      background: rgb(17 24 42 / 70%);
+    }
+
+    .questions-card h2 { margin-bottom: .35rem; font-size: .95rem; }
+    .questions-card p { margin: 0; color: var(--muted); font-size: .82rem; }
+    .questions-card strong { color: var(--ink); }
+
+    footer { padding: 0 0 2rem; color: var(--dim); font-size: .76rem; }
+
+    @media (max-width: 760px) {
+      .page-shell { width: min(100% - 32px, 560px); }
+      .site-header { min-height: 64px; }
+      .header-note { max-width: 110px; text-align: right; font-size: .74rem; }
+      main { padding-top: 34px; }
+      .workspace { grid-template-columns: 1fr; }
+      .cross-stage { min-height: 290px; }
+      .questions-card { margin-top: 1rem; }
+    }
+
+    @media (max-width: 390px) {
+      .page-shell { width: calc(100% - 40px); }
+      .fact-row { grid-template-columns: 1fr; gap: .15rem; }
+      .cross-label { font-size: .64rem; }
+      .label-outer { left: 1%; }
+      .label-inner { right: 1%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to planet explorer</a>
+  <header class="site-header page-shell">
+    <a class="wordmark" href="#main" aria-label="Planet field notes home">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span>Planet field notes</span>
+    </a>
+    <span class="header-note">Two-planet journey · concept mockup</span>
+  </header>
+
+  <main id="main" class="page-shell">
+    <p class="eyebrow">Explore · compare · look inside</p>
+    <h1>Eight worlds, one curious mind.</h1>
+    <p class="intro">Choose a planet to explore sourced facts and the atmospheric composition reported by the cited reference.</p>
+
+    <aside class="mock-banner" aria-label="Mockup and data status">
+      <span aria-hidden="true">ⓘ</span>
+      <span><strong>Educational data preview.</strong> Values and composition are transcribed from the linked NASA/NSSDC fact sheets. Presentation is simplified; the cross-section and orbit art are decorative, not scientific models.</span>
+    </aside>
+
+    <div class="workspace" id="planetExplorer" data-planet="earth">
+      <section class="panel" aria-labelledby="planetPanelTitle">
+        <div class="panel-inner">
+          <span class="control-label" id="planetPanelTitle">Choose one of the eight planets</span>
+          <div class="planet-picker" role="group" aria-labelledby="planetPanelTitle">
+            <button class="planet-button" type="button" data-select-planet="mercury" aria-pressed="false">Mercury</button>
+            <button class="planet-button" type="button" data-select-planet="venus" aria-pressed="false">Venus</button>
+            <button class="planet-button" type="button" data-select-planet="earth" aria-pressed="true">Earth</button>
+            <button class="planet-button" type="button" data-select-planet="mars" aria-pressed="false">Mars</button>
+            <button class="planet-button" type="button" data-select-planet="jupiter" aria-pressed="false">Jupiter</button>
+            <button class="planet-button" type="button" data-select-planet="saturn" aria-pressed="false">Saturn</button>
+            <button class="planet-button" type="button" data-select-planet="uranus" aria-pressed="false">Uranus</button>
+            <button class="planet-button" type="button" data-select-planet="neptune" aria-pressed="false">Neptune</button>
+          </div>
+
+          <div class="planet-heading">
+            <span class="planet-orb" aria-hidden="true"></span>
+            <div>
+              <h2 id="planetName">Earth</h2>
+              <p id="planetSubtitle">NASA/NSSDC fact-sheet summary</p>
+            </div>
+          </div>
+
+          <dl class="fact-list" aria-live="polite" aria-atomic="true">
+            <div class="fact-row">
+              <dt>Mass</dt>
+              <dd><span class="fact-value" id="massValue">5.9722 × 10^24 kg</span><a class="fact-source" id="massSource" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener noreferrer">Source: NASA/NSSDC Earth Fact Sheet</a></dd>
+            </div>
+            <div class="fact-row">
+              <dt>Mean density</dt>
+              <dd><span class="fact-value" id="densityValue">5,513 kg/m^3</span><a class="fact-source" id="densitySource" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener noreferrer">Source: NASA/NSSDC Earth Fact Sheet</a></dd>
+            </div>
+            <div class="fact-row">
+              <dt>Average distance from Sun</dt>
+              <dd><span class="fact-value" id="distanceValue">149.598 million km</span><a class="fact-source" id="distanceSource" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener noreferrer">Source: NASA/NSSDC Earth Fact Sheet</a></dd>
+            </div>
+          </dl>
+          <section class="composition-section" aria-labelledby="compositionTitle">
+            <h3 id="compositionTitle">Atmosphere composition</h3>
+            <p class="composition-intro">Reported amounts by volume or mole fraction. Trace species retain the source’s ppm unit.</p>
+            <p class="composition-context" id="compositionContext"></p>
+            <ul class="composition-list" id="compositionList" aria-label="Reported atmospheric species"></ul>
+            <p class="composition-status" id="compositionStatus" role="status" aria-live="polite"></p>
+            <a class="composition-source" id="compositionSource" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener noreferrer">Source: NASA/NSSDC Earth Fact Sheet</a>
+          </section>
+          <p class="source-note">Mass, density and average Sun distance are shown as reported in the linked fact sheet. “Average distance” is the fact sheet’s semimajor axis, not a live distance. No values are calculated here.</p>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Planet views">
+        <div class="view-tabs" role="tablist" aria-label="Choose planet view">
+          <button class="view-tab" id="tab-inside" type="button" role="tab" aria-selected="true" aria-controls="panel-inside" tabindex="0">Cross-section</button>
+          <button class="view-tab" id="tab-overview" type="button" role="tab" aria-selected="false" aria-controls="panel-overview" tabindex="-1">Journey overview</button>
+        </div>
+
+        <section class="tab-panel panel-inner" id="panel-inside" role="tabpanel" aria-labelledby="tab-inside">
+          <div class="visual-header">
+            <div>
+              <h2><span id="crossName">Earth</span> · inside view</h2>
+              <p>Illustration, not a scientific model</p>
+            </div>
+            <span class="schematic-tag">Not to scale</span>
+          </div>
+          <div class="cross-stage">
+            <div class="cross-wrap" role="img" aria-label="Illustrative circular cross-section of Earth. The visual bands do not represent verified materials or boundaries.">
+              <span class="cross-label label-outer">Outer band · illustrative</span>
+              <span class="cross-planet" aria-hidden="true"></span>
+              <span class="cross-label label-inner">Inner band · illustrative</span>
+              <span class="cross-label label-center">Center marker · not a core model</span>
+            </div>
+          </div>
+          <p class="visual-caption">Colored bands are visual placeholders only. They are not sourced material layers, proportions, or boundaries. Interior data and a reviewed scientific illustration are not included.</p>
+        </section>
+
+        <section class="tab-panel panel-inner overview-content" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" hidden>
+          <div class="visual-header">
+            <div>
+              <h2>Orbit sketch</h2>
+              <p>Illustrative pair: Earth and Jupiter</p>
+            </div>
+            <span class="schematic-tag">Concept</span>
+          </div>
+          <div class="orbit-card">
+            <h3>Compare an example pair</h3>
+            <p>Compare sourced facts for Earth and Jupiter. This static sketch does not change with planet selection.</p>
+            <div class="orbit-art">
+              <svg viewBox="0 0 320 180" role="img" aria-labelledby="orbitTitle orbitDesc">
+                <title id="orbitTitle">Illustrative two-orbit concept</title>
+                <desc id="orbitDesc">Two schematic orbit rings around a small star. Distances and planet sizes are not to scale.</desc>
+                <ellipse cx="160" cy="90" rx="120" ry="62" fill="none" stroke="#647394" stroke-width="1.5" stroke-dasharray="4 5"/>
+                <ellipse cx="160" cy="90" rx="78" ry="40" fill="none" stroke="#8392b5" stroke-width="1.5" stroke-dasharray="4 5"/>
+                <circle cx="160" cy="90" r="8" fill="#ffd18b"/>
+                <circle cx="82" cy="90" r="6" fill="#9fe7d2"/>
+                <circle cx="276" cy="90" r="10" fill="#e1a16c"/>
+                <text x="69" y="112" fill="#d7e0f5" font-size="11">Earth</text>
+                <text x="260" y="115" fill="#d7e0f5" font-size="11">Jupiter</text>
+              </svg>
+            </div>
+          </div>
+          <p class="visual-caption">Orbit paths, positions, distances and relative sizes are schematic placeholders. No date, motion, or simulation is implemented.</p>
+        </section>
+      </section>
+    </div>
+
+    <aside class="questions-card" aria-labelledby="nextQuestionsTitle">
+      <h2 id="nextQuestionsTitle">Still to decide</h2>
+      <p><strong>Still to decide:</strong> confirm the learner level, preferred NASA/other-source policy, and whether to add verified interior facts. Mercury’s linked fact sheet reports column abundances, not comparable volume percentages, so this preview leaves its percentage list blank rather than converting it. There is no orbital motion or quiz.</p>
+    </aside>
+  </main>
+
+  <footer class="page-shell">Educational preview · Sources are linked with each planet · No simulation or scientific interior model</footer>
+
+  <script>
+    const planets = {
+      mercury: {
+        name: "Mercury",
+        mass: "0.33010",
+        density: "5,429",
+        distance: "57.909",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html",
+        sourceName: "NASA/NSSDC Mercury Fact Sheet",
+        sourceUpdated: "11 Jan 2024",
+        composition: {
+          context: "NASA/NSSDC describes Mercury’s atmosphere as a surface-bounded exosphere.",
+          missing: "No comparable volume/mole percentages are supplied here. The cited sheet reports column abundances (10^6 per cm²); those values are not converted to percentages.",
+          species: []
+        }
+      },
+      venus: {
+        name: "Venus",
+        mass: "4.8673",
+        density: "5,243",
+        distance: "108.210",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+        sourceName: "NASA/NSSDC Venus Fact Sheet",
+        sourceUpdated: "11 Jan 2024",
+        composition: {
+          context: "Major gases are reported by volume near the surface; trace gases are reported in ppm.",
+          species: [
+            { name: "Carbon dioxide (CO₂)", amount: "96.5% by volume" },
+            { name: "Nitrogen (N₂)", amount: "3.5% by volume" },
+            { name: "Sulfur dioxide (SO₂)", amount: "150 ppm" },
+            { name: "Argon (Ar)", amount: "70 ppm" },
+            { name: "Water (H₂O)", amount: "20 ppm" },
+            { name: "Carbon monoxide (CO)", amount: "17 ppm" },
+            { name: "Helium (He)", amount: "12 ppm" },
+            { name: "Neon (Ne)", amount: "7 ppm" }
+          ]
+        }
+      },
+      earth: {
+        name: "Earth",
+        mass: "5.9722",
+        density: "5,513",
+        distance: "149.598",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        sourceName: "NASA/NSSDC Earth Fact Sheet",
+        sourceUpdated: "15 Nov 2024",
+        composition: {
+          context: "Dry air by volume; water vapor is variable and is listed separately by the source.",
+          species: [
+            { name: "Nitrogen (N₂)", amount: "78.08% by volume (dry air)" },
+            { name: "Oxygen (O₂)", amount: "20.95% by volume (dry air)" },
+            { name: "Argon (Ar)", amount: "9,340 ppm" },
+            { name: "Carbon dioxide (CO₂)", amount: "420 ppm" },
+            { name: "Neon (Ne)", amount: "18.18 ppm" },
+            { name: "Helium (He)", amount: "5.24 ppm" },
+            { name: "Methane (CH₄)", amount: "1.94 ppm" },
+            { name: "Krypton (Kr)", amount: "1.14 ppm" },
+            { name: "Hydrogen (H₂)", amount: "0.55 ppm" },
+            { name: "Water vapor (H₂O)", amount: "Typically about 1%; highly variable" }
+          ]
+        }
+      },
+      mars: {
+        name: "Mars",
+        mass: "0.64169",
+        density: "3,934",
+        distance: "227.956",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+        sourceName: "NASA/NSSDC Mars Fact Sheet",
+        sourceUpdated: "19 May 2025",
+        composition: {
+          context: "Major gases are reported by volume; trace gases are reported in ppm.",
+          species: [
+            { name: "Carbon dioxide (CO₂)", amount: "95.1% by volume" },
+            { name: "Nitrogen (N₂)", amount: "2.59% by volume" },
+            { name: "Argon (Ar)", amount: "1.94% by volume" },
+            { name: "Oxygen (O₂)", amount: "0.16% by volume" },
+            { name: "Carbon monoxide (CO)", amount: "0.06% by volume" },
+            { name: "Water (H₂O)", amount: "210 ppm" },
+            { name: "Nitrogen oxide (NO)", amount: "100 ppm" },
+            { name: "Neon (Ne)", amount: "2.5 ppm" },
+            { name: "HDO", amount: "0.85 ppm" },
+            { name: "Krypton (Kr)", amount: "0.3 ppm" },
+            { name: "Xenon (Xe)", amount: "0.08 ppm" }
+          ]
+        }
+      },
+      jupiter: {
+        name: "Jupiter",
+        mass: "1,898.13",
+        density: "1,326",
+        distance: "778.479",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+        sourceName: "NASA/NSSDC Jupiter Fact Sheet",
+        sourceUpdated: "2 Oct 2024",
+        composition: {
+          context: "By volume; the fact sheet reports parenthetical uncertainties for listed components and notes water varies with pressure.",
+          species: [
+            { name: "Molecular hydrogen (H₂)", amount: "89.8% (reported uncertainty 2.0%)" },
+            { name: "Helium (He)", amount: "10.2% (reported uncertainty 2.0%)" },
+            { name: "Methane (CH₄)", amount: "3,000 ppm (reported uncertainty 1,000 ppm)" },
+            { name: "Ammonia (NH₃)", amount: "260 ppm (reported uncertainty 40 ppm)" },
+            { name: "Hydrogen deuteride (HD)", amount: "28 ppm (reported uncertainty 10 ppm)" },
+            { name: "Ethane (C₂H₆)", amount: "5.8 ppm (reported uncertainty 1.5 ppm)" },
+            { name: "Water (H₂O)", amount: "4 ppm; varies with pressure" }
+          ]
+        }
+      },
+      saturn: {
+        name: "Saturn",
+        mass: "568.32",
+        density: "687",
+        distance: "1,432.041",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html",
+        sourceName: "NASA/NSSDC Saturn Fact Sheet",
+        sourceUpdated: "18 Mar 2025",
+        composition: {
+          context: "By volume; the fact sheet reports parenthetical uncertainties for listed components.",
+          species: [
+            { name: "Molecular hydrogen (H₂)", amount: "96.3% (reported uncertainty 2.4%)" },
+            { name: "Helium (He)", amount: "3.25% (reported uncertainty 2.4%)" },
+            { name: "Methane (CH₄)", amount: "4,500 ppm (reported uncertainty 2,000 ppm)" },
+            { name: "Ammonia (NH₃)", amount: "125 ppm (reported uncertainty 75 ppm)" },
+            { name: "Hydrogen deuteride (HD)", amount: "110 ppm (reported uncertainty 58 ppm)" },
+            { name: "Ethane (C₂H₆)", amount: "7 ppm (reported uncertainty 1.5 ppm)" }
+          ]
+        }
+      },
+      uranus: {
+        name: "Uranus",
+        mass: "86.811",
+        density: "1,270",
+        distance: "2,867.043",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html",
+        sourceName: "NASA/NSSDC Uranus Fact Sheet",
+        sourceUpdated: "2 Oct 2024",
+        composition: {
+          context: "By volume; the fact sheet reports parenthetical uncertainties for hydrogen and helium.",
+          species: [
+            { name: "Molecular hydrogen (H₂)", amount: "82.5% (reported uncertainty 3.3%)" },
+            { name: "Helium (He)", amount: "15.2% (reported uncertainty 3.3%)" },
+            { name: "Methane (CH₄)", amount: "2.3%" },
+            { name: "Hydrogen deuteride (HD)", amount: "148 ppm" }
+          ]
+        }
+      },
+      neptune: {
+        name: "Neptune",
+        mass: "102.409",
+        density: "1,638",
+        distance: "4,514.953",
+        source: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html",
+        sourceName: "NASA/NSSDC Neptune Fact Sheet",
+        sourceUpdated: "3 Oct 2024",
+        composition: {
+          context: "By volume; the fact sheet reports parenthetical uncertainties for hydrogen, helium and methane.",
+          species: [
+            { name: "Molecular hydrogen (H₂)", amount: "80.0% (reported uncertainty 3.2%)" },
+            { name: "Helium (He)", amount: "19.0% (reported uncertainty 3.2%)" },
+            { name: "Methane (CH₄)", amount: "1.5% (reported uncertainty 0.5%)" },
+            { name: "Hydrogen deuteride (HD)", amount: "192 ppm" },
+            { name: "Ethane (C₂H₆)", amount: "1.5 ppm" }
+          ]
+        }
+      }
+    };
+
+    const explorer = document.getElementById("planetExplorer");
+    const planetButtons = Array.from(document.querySelectorAll("[data-select-planet]"));
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+
+    function choosePlanet(key) {
+      const planet = planets[key];
+      explorer.dataset.planet = key;
+      document.getElementById("planetName").textContent = planet.name;
+      document.getElementById("crossName").textContent = planet.name;
+      document.getElementById("massValue").textContent = `${planet.mass} × 10^24 kg`;
+      document.getElementById("densityValue").textContent = `${planet.density} kg/m^3`;
+      document.getElementById("distanceValue").textContent = `${planet.distance} million km`;
+
+      ["massSource", "densitySource", "distanceSource"].forEach((id) => {
+        const source = document.getElementById(id);
+        source.href = planet.source;
+        source.textContent = `Source: ${planet.sourceName} (updated ${planet.sourceUpdated})`;
+      });
+
+      const compositionSource = document.getElementById("compositionSource");
+      compositionSource.href = planet.source;
+      compositionSource.textContent = `Source: ${planet.sourceName} (updated ${planet.sourceUpdated})`;
+      document.getElementById("compositionContext").textContent = planet.composition.context;
+
+      const compositionList = document.getElementById("compositionList");
+      compositionList.replaceChildren();
+      planet.composition.species.forEach((species) => {
+        const row = document.createElement("li");
+        row.className = "composition-row";
+        const name = document.createElement("span");
+        name.textContent = species.name;
+        const amount = document.createElement("span");
+        amount.textContent = species.amount;
+        row.append(name, amount);
+        compositionList.append(row);
+      });
+
+      const compositionStatus = document.getElementById("compositionStatus");
+      compositionStatus.textContent = planet.composition.missing ||
+        "Reported source values are shown without normalization; listed species may not be exhaustive.";
+
+      planetButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.selectPlanet === key));
+      });
+
+      document.querySelector(".cross-wrap").setAttribute(
+        "aria-label",
+        `Illustrative circular cross-section of ${planet.name}. The visual bands do not represent verified materials or boundaries.`
+      );
+    }
+
+    function selectTab(tab) {
+      tabs.forEach((item) => {
+        const selected = item === tab;
+        item.setAttribute("aria-selected", String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        document.getElementById(item.getAttribute("aria-controls")).hidden = !selected;
+      });
+      tab.focus();
+    }
+
+    planetButtons.forEach((button) => {
+      button.addEventListener("click", () => choosePlanet(button.dataset.selectPlanet));
+    });
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => selectTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const direction = event.key === "ArrowRight" ? 1 : -1;
+          selectTab(tabs[(index + direction + tabs.length) % tabs.length]);
+        } else if (event.key === "Home" || event.key === "End") {
+          event.preventDefault();
+          selectTab(tabs[event.key === "Home" ? 0 : tabs.length - 1]);
+        }
+      });
+    });
+
+    choosePlanet("earth");
+  </script>
+</body>
+</html>

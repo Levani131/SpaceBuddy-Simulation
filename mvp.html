@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Planet flight planner — MVP</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3f5ff;
+      --muted: #a7b0c9;
+      --dim: #8290ad;
+      --page: #090d1a;
+      --panel: #11182a;
+      --line: #2a3550;
+      --mint: #85f0d1;
+      --focus: #fff0a8;
+      --warning-bg: #211b13;
+      --warning-border: #655234;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 82% 0%, rgb(64 83 145 / 17%), transparent 35rem), var(--page);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    button, select, input { font: inherit; }
+    a { color: var(--mint); text-underline-offset: .2em; }
+    a:hover { color: #c3ffed; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+
+    .page-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      display: flex;
+      min-height: 76px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px solid rgb(167 176 201 / 15%);
+    }
+    .wordmark { color: var(--ink); font-weight: 720; text-decoration: none; }
+    .header-note { color: var(--muted); font-size: .84rem; }
+    main { padding: 48px 0 56px; }
+    .eyebrow {
+      margin: 0 0 .6rem;
+      color: var(--mint);
+      font-size: .73rem;
+      font-weight: 750;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: .65rem; font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -.045em; line-height: 1.06; }
+    .intro { max-width: 720px; margin-bottom: 1.5rem; color: var(--muted); }
+
+    .notice, .status {
+      padding: .8rem 1rem;
+      border: 1px solid var(--warning-border);
+      border-radius: .75rem;
+      background: var(--warning-bg);
+      color: #f8dcae;
+      font-size: .86rem;
+    }
+    .notice { margin-bottom: 1.2rem; }
+    .status { margin: 0 0 1.2rem; }
+    .status:empty { display: none; }
+
+    .panel {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: linear-gradient(160deg, rgb(23 33 56 / 82%), rgb(15 22 38 / 96%) 70%);
+      box-shadow: 0 20px 60px rgb(0 0 0 / 18%);
+    }
+    .panel-inner { padding: clamp(1.1rem, 3vw, 1.6rem); }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .field { min-width: 0; }
+    .field label {
+      display: block;
+      margin-bottom: .45rem;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 650;
+    }
+    select, input[type="month"] {
+      width: 100%;
+      min-height: 46px;
+      padding: .55rem .7rem;
+      border: 1px solid #465574;
+      border-radius: .6rem;
+      background: #0c1221;
+      color: var(--ink);
+    }
+    .field-help { margin: .35rem 0 0; color: var(--dim); font-size: .73rem; }
+
+    .planet-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+    }
+    .planet-card { min-width: 0; padding: 1rem; border: 1px solid var(--line); border-radius: .8rem; background: rgb(8 12 23 / 30%); }
+    .planet-card h2 { margin-bottom: .8rem; font-size: 1.2rem; }
+    .fact-list { margin: 0; }
+    .fact-row { display: grid; grid-template-columns: minmax(105px, .75fr) minmax(0, 1fr); gap: .6rem; padding: .55rem 0; border-top: 1px solid var(--line); }
+    .fact-row dt { color: var(--muted); font-size: .8rem; }
+    .fact-row dd { min-width: 0; margin: 0; font-size: .84rem; font-weight: 650; }
+    .fact-source { display: block; margin-top: .2rem; font-size: .7rem; font-weight: 450; }
+
+    .results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .result-card { padding: 1rem; border: 1px solid #34415d; border-radius: .8rem; background: #0c1221; }
+    .result-card h3 { margin-bottom: .25rem; color: var(--muted); font-size: .82rem; font-weight: 650; }
+    .result-value { margin: 0; font-size: clamp(1.25rem, 3vw, 1.8rem); font-variant-numeric: tabular-nums; font-weight: 750; letter-spacing: -.02em; }
+    .result-detail { margin: .35rem 0 0; color: var(--dim); font-size: .76rem; }
+
+    .assumptions { margin-top: 1.2rem; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: .8rem; background: rgb(17 24 42 / 70%); }
+    .assumptions h2 { margin-bottom: .45rem; font-size: .96rem; }
+    .assumptions ul { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .82rem; }
+    .assumptions li + li { margin-top: .35rem; }
+    footer { padding: 0 0 2rem; color: var(--dim); font-size: .76rem; }
+
+    @media (max-width: 760px) {
+      .page-shell { width: min(100% - 32px, 560px); }
+      .site-header { min-height: 64px; }
+      .header-note { max-width: 125px; text-align: right; font-size: .74rem; }
+      main { padding-top: 34px; }
+      .controls { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .page-shell { width: calc(100% - 40px); }
+      .planet-cards, .results { grid-template-columns: 1fr; }
+      .fact-row { grid-template-columns: 1fr; gap: .15rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header page-shell">
+    <a class="wordmark" href="#main">Planet field notes</a>
+    <span class="header-note">Planet-to-planet travel · MVP</span>
+  </header>
+
+  <main id="main" class="page-shell">
+    <p class="eyebrow">Compare · estimate · learn</p>
+    <h1>Plan an idealized planet transfer.</h1>
+    <p class="intro">Choose two planets and a stored monthly date to compare their actual center-to-center separation at that snapshot. See a separate, idealized Hohmann transfer-time estimate based on their average orbital distances.</p>
+
+    <aside class="notice">
+      <strong>Educational estimate, not a flight plan.</strong>
+      Position data is a local NASA/JPL Horizons snapshot table; no live API is called. The Hohmann duration assumes circular, coplanar orbits and an ideal transfer. It does not model a launch window, date-specific trajectory, spacecraft propulsion, fuel, or arrival conditions.
+      <br><a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener noreferrer">Position source: NASA/JPL Horizons</a>
+      <span> · Sun-centered geometric vectors · ICRF frame · ecliptic plane · 00:00 UT monthly snapshots</span>
+    </aside>
+
+    <p class="status" id="status" role="status" aria-live="polite">Loading local planet and ephemeris data…</p>
+
+    <section class="panel" aria-labelledby="plannerTitle">
+      <div class="panel-inner">
+        <h2 id="plannerTitle">Choose the trip</h2>
+        <div class="controls">
+          <div class="field">
+            <label for="planetA">Planet A</label>
+            <select id="planetA" disabled></select>
+          </div>
+          <div class="field">
+            <label for="planetB">Planet B</label>
+            <select id="planetB" disabled></select>
+          </div>
+          <div class="field">
+            <label for="epoch">Position snapshot month</label>
+            <input id="epoch" type="month" min="2000-01" max="2025-12" value="2025-12" disabled>
+            <p class="field-help">Stored snapshots only: first day of each month at 00:00 UT, January 2000–December 2025. No interpolation.</p>
+          </div>
+        </div>
+
+        <p id="validationMessage" class="status" role="status" aria-live="polite"></p>
+
+        <div class="planet-cards" aria-live="polite">
+          <article class="planet-card" aria-labelledby="planetAName">
+            <h2 id="planetAName">Planet A</h2>
+            <dl class="fact-list">
+              <div class="fact-row"><dt>Mass</dt><dd><span id="planetAMass">—</span><a id="planetAMassSource" class="fact-source"></a></dd></div>
+              <div class="fact-row"><dt>Mean density</dt><dd><span id="planetADensity">—</span><a id="planetADensitySource" class="fact-source"></a></dd></div>
+              <div class="fact-row"><dt>Average Sun distance</dt><dd><span id="planetADistance">—</span><a id="planetADistanceSource" class="fact-source"></a></dd></div>
+            </dl>
+          </article>
+          <article class="planet-card" aria-labelledby="planetBName">
+            <h2 id="planetBName">Planet B</h2>
+            <dl class="fact-list">
+              <div class="fact-row"><dt>Mass</dt><dd><span id="planetBMass">—</span><a id="planetBMassSource" class="fact-source"></a></dd></div>
+              <div class="fact-row"><dt>Mean density</dt><dd><span id="planetBDensity">—</span><a id="planetBDensitySource" class="fact-source"></a></dd></div>
+              <div class="fact-row"><dt>Average Sun distance</dt><dd><span id="planetBDistance">—</span><a id="planetBDistanceSource" class="fact-source"></a></dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <section aria-labelledby="resultsTitle">
+          <h2 id="resultsTitle">Comparison results</h2>
+          <div class="results" aria-live="polite" aria-atomic="true">
+            <article class="result-card">
+              <h3>Center-to-center separation at snapshot</h3>
+              <p class="result-value" id="separation">—</p>
+              <p class="result-detail" id="snapshotLabel">Select two different planets and a stored month.</p>
+            </article>
+            <article class="result-card">
+              <h3>Idealized one-way Hohmann transfer time</h3>
+              <p class="result-value" id="transferTime">—</p>
+              <p class="result-detail" id="transferDetail">Calculated from the average orbital radii, not the snapshot separation.</p>
+            </article>
+            <article class="result-card">
+              <h3>Difference in average Sun distances</h3>
+              <p class="result-value" id="orbitalGap">—</p>
+              <p class="result-detail">Absolute difference between the two semimajor axes; not the planets' actual separation.</p>
+            </article>
+            <article class="result-card">
+              <h3>Selected data epoch</h3>
+              <p class="result-value" id="epochLabel">—</p>
+              <p class="result-detail">Horizons UT timestamp for the stored position vectors.</p>
+            </article>
+          </div>
+        </section>
+
+        <aside class="assumptions" aria-labelledby="assumptionsTitle">
+          <h2 id="assumptionsTitle">How to read these estimates</h2>
+          <ul>
+            <li>Snapshot separation is the Euclidean distance between heliocentric planet-center vectors from the same stored epoch.</li>
+            <li>Hohmann time uses <code>t = (P<sub>Earth</sub>/2) × ((a<sub>A</sub> + a<sub>B</sub>) / (2a<sub>Earth</sub>))<sup>3/2</sup></code>, where <code>a</code> is the fact-sheet semimajor axis and <code>P<sub>Earth</sub></code> is Earth's sidereal orbital period.</li>
+            <li>The Hohmann result is an idealized model output. It does not promise that a launch on the selected snapshot date will reach the destination.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="page-shell">Local data only at runtime · No account, telemetry, live API, or 3D simulation</footer>
+
+  <script>
+    const status = document.getElementById("status");
+    const validationMessage = document.getElementById("validationMessage");
+    const planetASelect = document.getElementById("planetA");
+    const planetBSelect = document.getElementById("planetB");
+    const epochInput = document.getElementById("epoch");
+
+    function requireNumber(value, label) {
+      if (typeof value !== "number" || !Number.isFinite(value)) {
+        throw new Error(`Missing or invalid numeric value for ${label}.`);
+      }
+      return value;
+    }
+
+    function requireSource(fact, label) {
+      if (!fact || typeof fact.sourceUrl !== "string" || !fact.sourceUrl.startsWith("https://")) {
+        throw new Error(`Missing approved source URL for ${label}.`);
+      }
+    }
+
+    function setFact(planet, key, valueId, sourceId, formatter) {
+      const fact = planet.facts[key];
+      requireSource(fact, `${planet.name} ${key}`);
+      document.getElementById(valueId).textContent = formatter(fact);
+      const source = document.getElementById(sourceId);
+      source.href = fact.sourceUrl;
+      source.textContent = `NASA/NSSDC source`;
+      source.target = "_blank";
+      source.rel = "noopener noreferrer";
+    }
+
+    function clearResults() {
+      document.getElementById("separation").textContent = "—";
+      document.getElementById("transferTime").textContent = "—";
+      document.getElementById("orbitalGap").textContent = "—";
+      document.getElementById("epochLabel").textContent = "—";
+      document.getElementById("snapshotLabel").textContent = "Select two different planets and a stored month.";
+      document.getElementById("transferDetail").textContent = "Calculated from the average orbital radii, not the snapshot separation.";
+    }
+
+    function validateData(planetData, ephemerisData) {
+      if (!Array.isArray(planetData.planets) || planetData.planets.length !== 8) {
+        throw new Error("planet-data.json must contain the eight planet records.");
+      }
+      const epochs = ephemerisData.epochsUT;
+      if (!Array.isArray(epochs) || epochs.length !== 312) {
+        throw new Error("planet-ephemeris.json must contain 312 monthly epochs.");
+      }
+      if (ephemerisData.coordinateSettings?.positionUnit !== "km" ||
+          ephemerisData.coordinateSettings?.timeScale !== "UT") {
+        throw new Error("Ephemeris coordinate units or time scale are not the expected km and UT.");
+      }
+      for (const planet of planetData.planets) {
+        const vectors = ephemerisData.positionsKm[planet.id];
+        if (!Array.isArray(vectors) || vectors.length !== epochs.length) {
+          throw new Error(`Missing monthly position vectors for ${planet.name}.`);
+        }
+        for (const field of ["averageDistanceFromSun"]) {
+          requireNumber(planet.facts[field]?.value, `${planet.name} ${field}`);
+          requireSource(planet.facts[field], `${planet.name} ${field}`);
+        }
+        vectors.forEach((vector, index) => {
+          for (const axis of ["x", "y", "z"]) {
+            requireNumber(vector[axis], `${planet.name} ${epochs[index]} ${axis}`);
+          }
+        });
+      }
+      const earth = planetData.planets.find((planet) => planet.id === "earth");
+      if (!earth) {
+        throw new Error("Earth's reference orbit data is missing.");
+      }
+      requireNumber(earth.facts.averageDistanceFromSun.value, "Earth average Sun distance");
+      requireNumber(earth.facts.siderealOrbitPeriod?.value, "Earth sidereal orbital period");
+      requireSource(earth.facts.siderealOrbitPeriod, "Earth sidereal orbital period");
+    }
+
+    function populatePlanetSelect(select, planets) {
+      for (const planet of planets) {
+        const option = document.createElement("option");
+        option.value = planet.id;
+        option.textContent = planet.name;
+        select.append(option);
+      }
+    }
+
+    function formatFact(fact) {
+      return `${fact.value.toLocaleString(undefined, { maximumFractionDigits: 10 })} ${fact.unit}`;
+    }
+
+    function updatePlanetCard(planet, prefix) {
+      document.getElementById(`${prefix}Name`).textContent = planet.name;
+      setFact(planet, "mass", `${prefix}Mass`, `${prefix}MassSource`, formatFact);
+      setFact(planet, "meanDensity", `${prefix}Density`, `${prefix}DensitySource`, formatFact);
+      setFact(planet, "averageDistanceFromSun", `${prefix}Distance`, `${prefix}DistanceSource`, formatFact);
+    }
+
+    function updateResults(planetData, ephemerisData, planetsById, epochsByMonth) {
+      validationMessage.textContent = "";
+      clearResults();
+      const planetA = planetsById.get(planetASelect.value);
+      const planetB = planetsById.get(planetBSelect.value);
+      if (!planetA || !planetB) {
+        validationMessage.textContent = "Choose two planets from the available data.";
+        return;
+      }
+      updatePlanetCard(planetA, "planetA");
+      updatePlanetCard(planetB, "planetB");
+      if (planetA.id === planetB.id) {
+        validationMessage.textContent = "Choose two different planets to compare.";
+        return;
+      }
+
+      const month = epochInput.value;
+      const epochIndex = epochsByMonth.get(month);
+      if (epochIndex === undefined) {
+        validationMessage.textContent = "No stored snapshot for that month. Choose a month from January 2000 through December 2025.";
+        return;
+      }
+
+      const vectorA = ephemerisData.positionsKm[planetA.id][epochIndex];
+      const vectorB = ephemerisData.positionsKm[planetB.id][epochIndex];
+      const separationKm = Math.hypot(vectorA.x - vectorB.x, vectorA.y - vectorB.y, vectorA.z - vectorB.z);
+      const separationMillionKm = separationKm / 1e6;
+
+      const aA = requireNumber(planetA.facts.averageDistanceFromSun.value, `${planetA.name} average Sun distance`);
+      const aB = requireNumber(planetB.facts.averageDistanceFromSun.value, `${planetB.name} average Sun distance`);
+      const earth = planetData.planets.find((planet) => planet.id === "earth");
+      const aEarth = requireNumber(earth.facts.averageDistanceFromSun.value, "Earth average Sun distance");
+      const earthPeriod = requireNumber(earth.facts.siderealOrbitPeriod.value, "Earth sidereal orbital period");
+      const transferSemimajorAxis = (aA + aB) / 2;
+      const transferDays = (earthPeriod / 2) * Math.pow(transferSemimajorAxis / aEarth, 1.5);
+      const transferYears = transferDays / earthPeriod;
+      const epoch = ephemerisData.epochsUT[epochIndex];
+
+      document.getElementById("separation").textContent = `${separationMillionKm.toLocaleString(undefined, { maximumFractionDigits: 2 })} million km`;
+      document.getElementById("snapshotLabel").textContent = `${planetA.name} to ${planetB.name} · geometric center-to-center distance`;
+      document.getElementById("transferTime").textContent = `≈ ${transferDays.toLocaleString(undefined, { maximumFractionDigits: 1 })} days`;
+      document.getElementById("transferDetail").textContent = `≈ ${transferYears.toLocaleString(undefined, { maximumFractionDigits: 2 })} Earth years · idealized one-way estimate`;
+      document.getElementById("orbitalGap").textContent = `${Math.abs(aA - aB).toLocaleString(undefined, { maximumFractionDigits: 3 })} million km`;
+      document.getElementById("epochLabel").textContent = `${epoch.replace("T", " ")} UT`;
+    }
+
+    async function initialize() {
+      const [planetResponse, ephemerisResponse] = await Promise.all([
+        fetch("./planet-data.json"),
+        fetch("./planet-ephemeris.json")
+      ]);
+      if (!planetResponse.ok) {
+        throw new Error(`Could not load planet-data.json (HTTP ${planetResponse.status}).`);
+      }
+      if (!ephemerisResponse.ok) {
+        throw new Error(`Could not load planet-ephemeris.json (HTTP ${ephemerisResponse.status}).`);
+      }
+      const [planetData, ephemerisData] = await Promise.all([
+        planetResponse.json(),
+        ephemerisResponse.json()
+      ]);
+      validateData(planetData, ephemerisData);
+
+      const planets = [...planetData.planets].sort(
+        (a, b) => a.facts.averageDistanceFromSun.value - b.facts.averageDistanceFromSun.value
+      );
+      const planetsById = new Map(planets.map((planet) => [planet.id, planet]));
+      const epochsByMonth = new Map(ephemerisData.epochsUT.map((epoch, index) => [epoch.slice(0, 7), index]));
+      populatePlanetSelect(planetASelect, planets);
+      populatePlanetSelect(planetBSelect, planets);
+      planetASelect.value = "earth";
+      planetBSelect.value = "jupiter";
+
+      for (const control of [planetASelect, planetBSelect, epochInput]) {
+        control.disabled = false;
+        control.addEventListener("change", () => updateResults(planetData, ephemerisData, planetsById, epochsByMonth));
+      }
+      status.textContent = "Offline data loaded. The selected month uses its stored 00:00 UT snapshot.";
+      updateResults(planetData, ephemerisData, planetsById, epochsByMonth);
+    }
+
+    initialize().catch((error) => {
+      status.textContent = `Unable to initialize the planner: ${error.message} Serve this folder over localhost and keep both JSON files beside mvp.html.`;
+      console.error(error);
+    });
+  </script>
+</body>
+</html>
